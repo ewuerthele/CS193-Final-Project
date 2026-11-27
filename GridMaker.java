@@ -4,9 +4,14 @@ import static com.diogonunes.jcolor.Ansi.colorize;
 import java.util.Random;
 import java.util.ArrayList;
 public class GridMaker {
-   public static void main(String[] args) {
+    private ArrayList<String> wordList;
+    private String[][] finishedGrid;
+    public GridMaker(ArrayList<String> wordList) {
+        this.wordList = wordList;
+    }
+    public void makeGrid() {
     int size = 8;
-    String[] words = {"JAPAN", "FRANCE", "BRAZIL", "CANADA", "EGYPT"};
+    String[] words = wordList.toArray(new String[0]);
     String[][] grid = new String[size][size];
     Random random = new Random();
     int[][] directions = {
@@ -32,7 +37,10 @@ public class GridMaker {
                     }
                 }
             }
-            if (!placed) System.out.println("Could not place " + word);
+            if (!placed) {
+                System.out.println("Could not place " + word);
+                wordList.remove(word);
+            };
         }
 
         // Fill the empty cells with random letters
@@ -43,7 +51,6 @@ public class GridMaker {
                 }
             }
         }
-        System.out.println("WORD SEARCH");
         String[][] coords = new String[size + 1][size + 1];
         char car = 'A';
         int num = 0;
@@ -61,20 +68,9 @@ public class GridMaker {
                 coords[r + 1][c + 1] = grid[r][c];
             }
         }
-
-        // Color is added here, after the table is built
-        String yellowText = colorize("$0", Attribute.YELLOW_TEXT());
-        String[] lines = AsciiTable.getTable(coords).split("\\R");
-        for (int i = 0; i < lines.length; i++) {
-            if (i == 1) {
-                System.out.println(lines[i].replaceAll("[0-9]+", yellowText)); // top numbers
-            } else {
-                System.out.println(lines[i].replaceFirst("[A-Z]", yellowText)); // side letters
-            }
-        }
-        //System.out.println(("Find: " + String.join(", ", words)));
+        finishedGrid = coords;
     }
-
+    
     // Checks whether a word can go at this spot in this direction
     static boolean fits(String[][] grid, String word, int row, int col, int[] d) {
         for (int i = 0; i < word.length(); i++) {
@@ -85,4 +81,25 @@ public class GridMaker {
         }
         return true;
    }
+       public void printGrid() {
+        if (finishedGrid == null) {
+            System.out.println("Make the grid first.");
+            return;
+        }
+
+        System.out.println("WORD SEARCH");
+        String yellowText = colorize("$0", Attribute.YELLOW_TEXT());
+        String[] lines = AsciiTable.getTable(finishedGrid).split("\\R");
+        for (int i = 0; i < lines.length; i++) {
+            if (i == 1) {
+                System.out.println(lines[i].replaceAll("[0-9]+", yellowText)); // top numbers
+            } else {
+                System.out.println(lines[i].replaceFirst("[A-Z]", yellowText)); // side letters
+            }
+        }
+        System.out.println("Find: " + String.join(", ", wordList));
+    }
+        public ArrayList<String> updateList() {
+            return wordList;
+        }
 }
