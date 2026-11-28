@@ -20,7 +20,7 @@ public class WordList {
                         wordList.add("OVAL");
                         wordList.add("TRIANGLE");
                         wordList.add("STAR");
-                        validOption = true;validOption = true;
+                        validOption = true;
                         return wordList;
                     case 'c':
                         String words = (IO.readln("Please enter all words with a space in between:\n")).toUpperCase();

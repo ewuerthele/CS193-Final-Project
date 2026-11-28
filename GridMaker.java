@@ -6,11 +6,18 @@ import java.util.ArrayList;
 public class GridMaker {
     private ArrayList<String> wordList;
     private String[][] finishedGrid;
+    private int size = 8;
+    private String[][] letterGrid;
     public GridMaker(ArrayList<String> wordList) {
         this.wordList = wordList;
     }
+    public int getSize() {
+        return size;
+    }
+    public String[][] getLetters() {
+        return letterGrid;
+    }
     public void makeGrid() {
-    int size = 8;
     String[] words = wordList.toArray(new String[0]);
     String[][] grid = new String[size][size];
     Random random = new Random();
@@ -41,8 +48,7 @@ public class GridMaker {
                 System.out.println("Could not place " + word);
                 wordList.remove(word);
             };
-        }
-
+        }        
         // Fill the empty cells with random letters
         for (int r = 0; r < size; r++) {
             for (int c = 0; c < size; c++) {
@@ -51,6 +57,7 @@ public class GridMaker {
                 }
             }
         }
+        letterGrid = grid;
         String[][] coords = new String[size + 1][size + 1];
         char car = 'A';
         int num = 0;
@@ -99,7 +106,4 @@ public class GridMaker {
         }
         System.out.println("Find: " + String.join(", ", wordList));
     }
-        public ArrayList<String> updateList() {
-            return wordList;
-        }
 }
