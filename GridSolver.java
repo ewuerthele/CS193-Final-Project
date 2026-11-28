@@ -53,7 +53,9 @@ public class GridSolver {
                 if (wordList.contains(proposedWord)) {  
                     foundList.add(proposedWord);
                     wordList.remove(proposedWord);
-                    IO.println("You found " + proposedWord + "!");
+                    IO.println("  You found " + proposedWord + "!");
+                } else if (foundList.contains(proposedWord)) {
+                    IO.println("  You already found " + proposedWord + ".");
                 } else {
                     IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");  //  this was originally just for testing but I thought it would be helpful for users to have
                 }
@@ -63,10 +65,12 @@ public class GridSolver {
                     for (int i = N1; i < N2 + 1; i++) {
                         proposedWord = proposedWord + basicGrid[L1 - 65][i - 48];  // Building a string of all the letters along a line.
                     }
-                    if (wordList.contains(proposedWord)) {
+                    if (wordList.contains(proposedWord)) {  
                         foundList.add(proposedWord);
                         wordList.remove(proposedWord);
-                        IO.println("You found " + proposedWord + "!");
+                        IO.println("  You found " + proposedWord + "!");
+                    } else if (foundList.contains(proposedWord)) {
+                        IO.println("  You already found " + proposedWord + ".");
                     } else {
                         IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");
                     }
@@ -75,10 +79,12 @@ public class GridSolver {
                     for (int i = N1; i > N2 - 1; i--) {
                         proposedWord = proposedWord + basicGrid[L1 - 65][i - 48];
                     }
-                    if (wordList.contains(proposedWord)) {
+                    if (wordList.contains(proposedWord)) {  
                         foundList.add(proposedWord);
                         wordList.remove(proposedWord);
-                        IO.println("You found " + proposedWord + "!");
+                        IO.println("  You found " + proposedWord + "!");
+                    } else if (foundList.contains(proposedWord)) {
+                        IO.println("  You already found " + proposedWord + ".");
                     } else {
                         IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");
                     }
@@ -89,10 +95,12 @@ public class GridSolver {
                     for (int i = L1; i < L2 + 1; i++) {
                         proposedWord = proposedWord + basicGrid[i - 65][N1 - 48];
                     }
-                    if (wordList.contains(proposedWord)) {
+                    if (wordList.contains(proposedWord)) {  
                         foundList.add(proposedWord);
                         wordList.remove(proposedWord);
-                        IO.println("You found " + proposedWord + "!");
+                        IO.println("  You found " + proposedWord + "!");
+                    } else if (foundList.contains(proposedWord)) {
+                        IO.println("  You already found " + proposedWord + ".");
                     } else {
                         IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");
                     }
@@ -101,10 +109,12 @@ public class GridSolver {
                     for (int i = L1; i > L2 - 1; i--) {
                         proposedWord = proposedWord + basicGrid[i - 65][N1 - 48];
                     }
-                    if (wordList.contains(proposedWord)) {
+                    if (wordList.contains(proposedWord)) {  
                         foundList.add(proposedWord);
                         wordList.remove(proposedWord);
-                        IO.println("You found " + proposedWord + "!");
+                        IO.println("  You found " + proposedWord + "!");
+                    } else if (foundList.contains(proposedWord)) {
+                        IO.println("  You already found " + proposedWord + ".");
                     } else {
                         IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");
                     }
@@ -115,10 +125,12 @@ public class GridSolver {
                     for (int i = L1; i < L2 + 1; i++) {
                         proposedWord = proposedWord + basicGrid[i - 65][N1 + i - L1 - 48];  // the equation gets more complicated... this part took some work
                     }
-                    if (wordList.contains(proposedWord)) {
+                    if (wordList.contains(proposedWord)) {  
                         foundList.add(proposedWord);
                         wordList.remove(proposedWord);
-                        IO.println("You found " + proposedWord + "!");
+                        IO.println("  You found " + proposedWord + "!");
+                    } else if (foundList.contains(proposedWord)) {
+                        IO.println("  You already found " + proposedWord + ".");
                     } else {
                         IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");
                     }
@@ -127,10 +139,12 @@ public class GridSolver {
                     for (int i = L1; i < L2 + 1; i++) {
                         proposedWord = proposedWord + basicGrid[i - 65][N1 - i + L1 - 48];
                     }
-                    if (wordList.contains(proposedWord)) {
+                    if (wordList.contains(proposedWord)) {  
                         foundList.add(proposedWord);
                         wordList.remove(proposedWord);
-                        IO.println("You found " + proposedWord + "!");
+                        IO.println("  You found " + proposedWord + "!");
+                    } else if (foundList.contains(proposedWord)) {
+                        IO.println("  You already found " + proposedWord + ".");
                     } else {
                         IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");
                     }
@@ -141,10 +155,12 @@ public class GridSolver {
                     for (int i = L1; i > L2 - 1; i--) {
                         proposedWord = proposedWord + basicGrid[i - 65][N1 - i + L1 - 48];
                     }
-                    if (wordList.contains(proposedWord)) {
+                    if (wordList.contains(proposedWord)) {  
                         foundList.add(proposedWord);
                         wordList.remove(proposedWord);
-                        IO.println("You found " + proposedWord + "!");
+                        IO.println("  You found " + proposedWord + "!");
+                    } else if (foundList.contains(proposedWord)) {
+                        IO.println("  You already found " + proposedWord + ".");
                     } else {
                         IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");
                     }
@@ -153,10 +169,12 @@ public class GridSolver {
                     for (int i = L1; i > L2 - 1; i--) {
                         proposedWord = proposedWord + basicGrid[i - 65][N1 + i - L1 - 48];
                     }
-                    if (wordList.contains(proposedWord)) {
+                    if (wordList.contains(proposedWord)) {  
                         foundList.add(proposedWord);
                         wordList.remove(proposedWord);
-                        IO.println("You found " + proposedWord + "!");
+                        IO.println("  You found " + proposedWord + "!");
+                    } else if (foundList.contains(proposedWord)) {
+                        IO.println("  You already found " + proposedWord + ".");
                     } else {
                         IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");
                     }
