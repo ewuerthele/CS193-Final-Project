@@ -3,12 +3,12 @@ import java.util.ArrayList;
 public class GridSolver {
     private GridMaker grid;
     private ArrayList<String> wordList;
-    private ArrayList<String> foundList;
+    private ArrayList<String> foundList;  // Prints out all the words at the end (and also in case I want to do something with found words in the future)
     private String[][] basicGrid;
     private int size;
-    private char L1;
+    private char L1;  // L1 and N1 are the coordinates of the first letter of a proposed word
     private char N1;
-    private char L2;
+    private char L2;  // L2 and N2 are the coordinates of the last letter (L = Letter, N = Number)
     private char N2;
     private String proposedWord = "";
     public GridSolver(GridMaker grid, ArrayList<String> wordList) {
@@ -19,23 +19,23 @@ public class GridSolver {
         foundList = new ArrayList<>();
     }
     public void SolveGrid() {
-        while (wordList.size() != 0) {
+        while (wordList.size() != 0) {  // Keeps going until all words are found
             grid.printGrid();
             boolean validAnswer = false;
-            while (!validAnswer) {
+            while (!validAnswer) { 
                 String coords = (IO.readln("Enter the first and last coordinates of a word.\nFor Example: A1B2\n")).toUpperCase();
-                if (coords.length() == 4) {
+                if (coords.length() == 4) {  // Clears out the first set of gibberish - valid proposals are four characters
                     L1 = Character.toUpperCase(coords.charAt(0));
                     N1 = coords.charAt(1);
                     L2 = Character.toUpperCase(coords.charAt(2));
                     N2 = coords.charAt(3);
-                    if ((L1 >= 'A' && L1 < ('A' + size)) && 
+                    if ((L1 >= 'A' && L1 < ('A' + size)) &&   //  The coordinates are legitimate places on the grid and not like Z9 or FM
                         (L2 >= 'A' && L2 < ('A' + size)) &&
                         (N1 >= 48 && N1 < size + 48) &&
                         (N2 >= 48 && N2 < size + 48)) {
-                        if ((Math.abs(L1 - L2) == 0) ||
-                            (Math.abs(N1 - N2) == 0) ||
-                            ((Math.abs(L1 - L2)) == (Math.abs(N1 - N2)))
+                        if ((Math.abs(L1 - L2) == 0) ||  // Word could be there if its all the same row
+                            (Math.abs(N1 - N2) == 0) ||  // or the same column
+                            ((Math.abs(L1 - L2)) == (Math.abs(N1 - N2)))  // or along the same diagonal
                             ) {
                             validAnswer = true;
                         } else {
@@ -49,19 +49,19 @@ public class GridSolver {
                 }
             }
             if (L1 == L2 && N1 == N2) { // one-letter word
-                proposedWord = String.valueOf(basicGrid[L1 - 65][N1 - 48]);
-                if (wordList.contains(proposedWord)) {
+                proposedWord = String.valueOf(basicGrid[L1 - 65][N1 - 48]);  // 'A' is 65 in ascii, '0' is 48. This offsets that. In hindsight I should have offset it above :P
+                if (wordList.contains(proposedWord)) {  
                     foundList.add(proposedWord);
                     wordList.remove(proposedWord);
                     IO.println("You found " + proposedWord + "!");
                 } else {
-                    IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");
+                    IO.println("  Sorry, " + proposedWord + " is not a word you need to find.");  //  this was originally just for testing but I thought it would be helpful for users to have
                 }
                 proposedWord = "";
             } else if (L1 == L2) {
                 if (N2 > N1) {  // horizontal word left to right
                     for (int i = N1; i < N2 + 1; i++) {
-                        proposedWord = proposedWord + basicGrid[L1 - 65][i - 48];
+                        proposedWord = proposedWord + basicGrid[L1 - 65][i - 48];  // Building a string of all the letters along a line.
                     }
                     if (wordList.contains(proposedWord)) {
                         foundList.add(proposedWord);
@@ -113,7 +113,7 @@ public class GridSolver {
             } else if (L2 > L1) {
                 if (N2 > N1) { // diagonal word top left to bottom right
                     for (int i = L1; i < L2 + 1; i++) {
-                        proposedWord = proposedWord + basicGrid[i - 65][N1 + i - L1 - 48];
+                        proposedWord = proposedWord + basicGrid[i - 65][N1 + i - L1 - 48];  // the equation gets more complicated... this part took some work
                     }
                     if (wordList.contains(proposedWord)) {
                         foundList.add(proposedWord);
@@ -166,6 +166,7 @@ public class GridSolver {
 
         }
         IO.println("Congratulations! You completed the word search.");
-        return;
+        System.out.println("Found: " + String.join(", ", foundList));  // as a prize print out all the words the user found in order.
+        return;  // take the user back to Main.java.
     }
 }

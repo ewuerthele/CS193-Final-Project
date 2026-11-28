@@ -2,15 +2,15 @@ import java.util.ArrayList;
 public class Main {
     public static void main (String[] args) {
         IO.println("Welcome to Eddie's Word Search Maker!");
-        WordList wl = new WordList();
+        WordList wl = new WordList(); // sends the user to WordList.java
         ArrayList<String> wordList = wl.GetWordList();
-        GridMaker maker = new GridMaker(wordList);
+        GridMaker maker = new GridMaker(wordList);  // creates the grid on the backend in GridMaker.java
         maker.makeGrid();
-        GridSolver solver = new GridSolver(maker, wordList);
+        GridSolver solver = new GridSolver(maker, wordList); // sends the user to GridSolver.java
         solver.SolveGrid();
-        while (true) {
+        while (true) { // Do-while loops confuse me, so I just had a do above and a while below for whether users want to do multiple puzzles.
             boolean validChoice = false;
-            while (!validChoice) {
+            while (!validChoice) { // Error testing in case they don't put Y or N.
                 char answ = (IO.readln("Would you like to make another word search?\nY - Yes\nN - No\n")).toUpperCase().charAt(0);
                 switch (answ){
                     case 'Y':
