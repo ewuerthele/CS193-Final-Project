@@ -64,3 +64,7 @@ I enjoy doing word searches, but I find that most formats online aren't really i
 - [ ] Create an answering method for this where user just has to input the word that is now available
 - [ ] Allow for customizable grid size of the search and reveal (like instead of 5x5 can have 4x4, instead of big 3x3 can have 2x4)
 - [ ] Make it into a website instead of just the terminal
+
+## Demo
+
+https://www.loom.com/share/a8f416e60db64946bcb03094d100c641
