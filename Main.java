@@ -1,7 +1,14 @@
 import java.util.ArrayList;
+import com.diogonunes.jcolor.Attribute;
+import static com.diogonunes.jcolor.Ansi.colorize;
 public class Main {
     public static void main (String[] args) {
-        IO.println("Welcome to Eddie's Word Search Maker!");
+        String cyanText = colorize("$0", Attribute.CYAN_TEXT());
+        IO.println(("***************************************").replaceAll("\\*", cyanText));
+        IO.print(("*").replaceAll("\\*", cyanText));
+        IO.print("Welcome to Eddie's Word Search Maker!");
+        IO.println(("*").replaceAll("\\*", cyanText));
+        IO.println(("***************************************").replaceAll("\\*", cyanText));
         WordList wl = new WordList(); // sends the user to WordList.java
         ArrayList<String> wordList = wl.GetWordList();
         GridMaker maker = new GridMaker(wordList);  // creates the grid on the backend in GridMaker.java
