@@ -43,16 +43,17 @@ I enjoy doing word searches, but I find that most formats online aren't really i
 
 ## Usage
 
-When you begin, you will be 
-
+- When you begin, you will be asked if you would like to use a preset word list or make your own. The two given presets have 5-6 words.
+- If you would like to make your own list, separate each of the words by a space. Note that the current grid size is 8x8 so larger words will not be accepted. If the program can't place a word for some reason, it will let you know.
+- Once you have decided your word list, you will be given a grid of letters that also has headers in yellow. These serve as your coordinate system for answering.
+- To "circle" a word, enter the first and last coordinate (letter first then number). For example, if a word stretches from C4 to C7, enter "C4C7". The program will tell you if you found a new word, a word you already found, or not a word in the word list. Words can be in any direction (horizontal, vertical, diagonal, forwards, backwards).
+- Once you finish, you will be told the list of words you found in order, your time elapsed, and given the option to make a new word search.
+- Press ctrl-c to end the program mid-run.
 ## Roadmap
-
-Features you haven't built yet but plan to (pull these from your
-"Schedule" quadrant in the Eisenhower Matrix).
 
 - [ ] Allow users to save their custom lists so they can make new puzzles if they want
 - [ ] Create a custom color for the grid
-- [ ] Have a stopwatch
+- [X] Have a stopwatch
 - [ ] Create a time limit mode
 - [ ] Allow for customizable grid size
 - [ ] Create a setting where users select whether they want words to overlap or not
@@ -63,4 +64,3 @@ Features you haven't built yet but plan to (pull these from your
 - [ ] Create an answering method for this where user just has to input the word that is now available
 - [ ] Allow for customizable grid size of the search and reveal (like instead of 5x5 can have 4x4, instead of big 3x3 can have 2x4)
 - [ ] Make it into a website instead of just the terminal
-- [ ] Multi-directory support
