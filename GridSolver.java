@@ -1,5 +1,6 @@
 import java.util.ArrayList;
-
+import com.diogonunes.jcolor.Attribute;
+import static com.diogonunes.jcolor.Ansi.colorize;
 public class GridSolver {
     private GridMaker grid;
     private ArrayList<String> wordList;
@@ -19,6 +20,7 @@ public class GridSolver {
         foundList = new ArrayList<>();
     }
     public void SolveGrid() {
+        long startTime = System.nanoTime();
         while (wordList.size() != 0) {  // Keeps going until all words are found
             grid.printGrid();
             boolean validAnswer = false;
@@ -183,8 +185,19 @@ public class GridSolver {
             }
 
         }
+        long endTime = System.nanoTime();
+        double elapsedSeconds = (endTime - startTime) / 1_000_000_000.0;
+        int minutes = (int) elapsedSeconds / 60;
+        int seconds = (int) elapsedSeconds % 60;
+        IO.println();
         IO.println("Congratulations! You completed the word search.");
+        IO.println();
         System.out.println("Found: " + String.join(", ", foundList));  // as a prize print out all the words the user found in order.
+        IO.println();
+        IO.print("You completed the word search in ");
+        String magentaText = colorize("$0", Attribute.MAGENTA_TEXT());
+        IO.println((minutes + ":" + String.format("%02d",seconds)).replaceAll(".+", magentaText));
+        IO.println();
         return;  // take the user back to Main.java.
     }
 }

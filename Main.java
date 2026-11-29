@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import com.diogonunes.jcolor.Attribute;
 import static com.diogonunes.jcolor.Ansi.colorize;
+
 public class Main {
     public static void main (String[] args) {
         String cyanText = colorize("$0", Attribute.CYAN_TEXT());
