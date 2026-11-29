@@ -8,35 +8,42 @@ I enjoy doing word searches, but I find that most formats online aren't really i
 
 ## How It Works
 
-A paragraph or a few bullets explaining what the software does at a
-high level. If you have a diagram, embed it here:
+- When Main.java is ran, sends user to WordList.java so the user can pick their words for the grid.
+- GridMaker.java takes those words and creates a word search grid (as well as adds coordinate headers and colors)
+- GridSolver.java takes that grid and lets the user solve the grid in the terminal by entering coordinates
+- Once solved, takes user back to Main.java and asks if they want to do another word search
 
-![System diagram](https://github.com/ewuerthele/CS193-Final-Project/blob/main/CS%20193%20Final%20Project%20Flowchart.drawio.png)
+![System diagram](https://github.com/ewuerthele/CS193-Final-Project/blob/088cf107cc23563bfa9f50f6d34d72cfe10702f6/CS%20193%20Final%20Project%20Flowchart.drawio.png?raw=true)
 
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries:** npm @blex41/word-search, Cli-table3, picolors
+- **Libraries:** JColor, ascii-table
 - **External tools:** JSON
 
 ## Setup
 
-Step-by-step: how does someone who just cloned your repo get it
-running?
-
-```bash
-git clone https://github.com/ewuerthele/CS193-Final-Project
-cd CS193-Final-Project
-./install.sh   # or whatever
-```
+1. Make sure you have git, make, and javac installed.
+2. Download the project:
+   ```bash
+   git clone https://github.com/ewuerthele/CS193-Final-Project
+   ```
+3. Go into the project folder:
+   ```bash
+   cd CS193-Final-Project
+   ```
+4. Build the game:
+   ```bash
+   make
+   ```
+5. Start playing and have fun!
+   ```bash
+   make run
+   ```
 
 ## Usage
 
-How to actually run the thing, with examples.
-TBD
-```bash
-./backup.sh ~/Documents
-```
+When you begin, you will be 
 
 ## Roadmap
 
